@@ -21,6 +21,8 @@ Columns:
 | Derivative TDMCP | official TouchDesigner MCP: Claude builds and inspects networks | mac (likely) | Shared Use | https://github.com/TouchDesigner/TDMCP |
 | SAM 3.1 (MLX) | text-prompted roto seeds locally; pairs with TDMCP for live masks (unverified port) | mac (likely) | SAM (gated) | https://huggingface.co/mlx-community/sam3.1-bf16 |
 | MatAnyone 2 (Core ML) | hair-quality mattes | mac | NC | https://github.com/pq-yang/MatAnyone2 |
+| mlx3D capture (DA3 on MLX) | video → DA3 poses → splat, all in MLX, no COLMAP; use DA3 Small/Base (Large is NC) | mac | check (DA3 S/B Apache 2.0) | https://github.com/amirhossein-razlighi/mlx3D/pull/30 |
+| TAS Gaussian Splat 1.6 (Resolume) | live splat playback with dome/equirect/VR180 output; €19, demo mode; plugin's Mac support unconfirmed | mac (check) | commercial | https://www.tasvisuals.com/TASGaussianSplat/ |
 
 ## Rent a GPU for
 
@@ -37,6 +39,8 @@ Columns:
 | ComfyUI 0.46 Video Deflicker | RAFT-based deflicker for generated or upscaled plates | ok (core) | https://freedom.tech/posts/2026-11-18-comfyui-0-46-0/ |
 | PAN 2 (native in ComfyUI 0.46) | 29B world model, up to 20 s clips, for long previs and environments; int8 26.7GB | check | https://huggingface.co/Comfy-Org/PAN2 |
 | LongCat-Video-Avatar 1.6 | MIT audio-driven talking heads for temp dialogue and previs; 13.6B | MIT | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar |
+| PixelMatte | trimap → alpha with a pixel-space DiT (7–8B); seed trimaps from SAM 3.1; stills only | Apache 2.0 | https://huggingface.co/WhiteYC/PixelMatte |
+| PERF-GS | fast splat trainer with no CUDA or PyTorch (Slang, Vulkan/D3D12); ~23 s Quality preset on a 4090; Windows-tested, Linux unverified | BSD-3 | https://github.com/electronicarts/perf-gs |
 
 ## Weekend projects
 
@@ -76,3 +80,8 @@ Columns:
     - Train with Brush or gsplat-mlx on the Mac, and bring the `.ply` back aligned to the track camera.
     - Compare with a VGGT-Ω solve of the same plate, and see whether Depth Pro 2 metric depth helps scale.
     - Tests whether splats can come straight out of the matchmove you already have.
+11. **Phone video → dome splat show, Mac only.**
+    - Shoot a walkaround and run `mlx3d-capture --poses auto` (DA3 Small/Base on MLX) to get poses and a splat with no COLMAP.
+    - Load it in Resolume with TAS Gaussian Splat (demo mode first) and output Dome and Equirect; drive the camera with beat modifiers.
+    - Compare it against the same splat in TouchDesigner via GSOPs-TD, for frame rate and sorting artefacts at dome resolution.
+    - Tests whether a phone capture can become a projection-ready immersive piece in an afternoon.
