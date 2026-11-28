@@ -21,7 +21,7 @@ Columns:
 | Derivative TDMCP | official TouchDesigner MCP: Claude builds and inspects networks | mac (likely) | Shared Use | https://github.com/TouchDesigner/TDMCP |
 | SAM 3.1 (MLX) | text-prompted roto seeds locally; pairs with TDMCP for live masks (unverified port) | mac (likely) | SAM (gated) | https://huggingface.co/mlx-community/sam3.1-bf16 |
 | MatAnyone 2 (Core ML) | hair-quality mattes | mac | NC | https://github.com/pq-yang/MatAnyone2 |
-| mlx3D capture (DA3 on MLX) | video → DA3 poses → splat, all in MLX, no COLMAP; use DA3 Small/Base (Large is NC) | mac | check (DA3 S/B Apache 2.0) | https://github.com/amirhossein-razlighi/mlx3D/pull/30 |
+| mlx3D capture (DA3 on MLX) | video → DA3 poses → splat, all in MLX, no COLMAP; use DA3 Small/Base (Large is NC) | mac | MIT (DA3 S/B Apache 2.0) | https://github.com/amirhossein-razlighi/mlx3D/pull/30 |
 | TAS Gaussian Splat 1.6 (Resolume) | live splat playback with dome/equirect/VR180 output; €19, demo mode; plugin's Mac support unconfirmed | mac (check) | commercial | https://www.tasvisuals.com/TASGaussianSplat/ |
 
 ## Rent a GPU for
