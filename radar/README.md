@@ -14,6 +14,7 @@ short summary as a Claude chat.
 
 ## Editions
 
+- [2026-12-05](2026-12-05.md): trackers train splats. TrackLab beta (Nuke 17 on Apple Silicon) and PFTrack 26.11.27 go track → splat on the Mac, plus SynthEyes 2027 COLMAP export; Paint a Plate 1.12 (open LTX paint-out app); ComfyUI 0.47 MPS fixes and Metal kernels; mlx3D 0.4.0 tagged; SplatPort brings splat sequences to Blender
 - [2026-11-28](2026-11-28.md): quiet week. EA's PERF-GS (BSD-3 trainer with no CUDA), Depth Anything 3 on MLX in mlx3D capture, PixelMatte (Apache-2.0 diffusion matting), splats in Resolume with dome output, Octane 2027.1 faster splats on macOS
 - [2026-11-21](2026-11-21.md): Nuke track → splat node (DBS_SplatTrain), 3ds Max 2027.3 4DGS + MCP, PAN 2 and Video Deflicker native in ComfyUI 0.46, LongCat-Video-Avatar 1.6 (MIT); catch-up on Depth Pro 2 and Idol (image → splat, MLX)
 - [Six months in review](2026-11-14-six-months.md) (mid-May to mid-Nov 2026): splats go native everywhere, feed-forward recon replaces COLMAP, open video narrows to LTX for UK use, MCP lands inside DCCs, the Mac becomes an inference box; three mini projects

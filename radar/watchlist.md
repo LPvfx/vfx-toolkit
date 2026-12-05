@@ -21,8 +21,11 @@ Columns:
 | Derivative TDMCP | official TouchDesigner MCP: Claude builds and inspects networks | mac (likely) | Shared Use | https://github.com/TouchDesigner/TDMCP |
 | SAM 3.1 (MLX) | text-prompted roto seeds locally; pairs with TDMCP for live masks (unverified port) | mac (likely) | SAM (gated) | https://huggingface.co/mlx-community/sam3.1-bf16 |
 | MatAnyone 2 (Core ML) | hair-quality mattes | mac | NC | https://github.com/pq-yang/MatAnyone2 |
-| mlx3D capture (DA3 on MLX) | video → DA3 poses → splat, all in MLX, no COLMAP; use DA3 Small/Base (Large is NC) | mac | MIT (DA3 S/B Apache 2.0) | https://github.com/amirhossein-razlighi/mlx3D/pull/30 |
+| mlx3D 0.4.0 capture (DA3 on MLX) | video → DA3 poses → splat, all in MLX, no COLMAP; now a tagged release, with strand splats (Spaghetti Splatting) on Metal; use DA3 Small/Base (Large is NC) | mac | MIT (DA3 S/B Apache 2.0) | https://github.com/amirhossein-razlighi/mlx3D/releases/tag/v0.4.0 |
 | TAS Gaussian Splat 1.6 (Resolume) | live splat playback with dome/equirect/VR180 output; €19, demo mode; plugin's Mac support unconfirmed | mac (check) | commercial | https://www.tasvisuals.com/TASGaussianSplat/ |
+| TrackLab beta (Nuke 17) | CoTracker3 track → CameraSolve → "Make splat" (~1 min per HD plate) inside Nuke, Apple Silicon only | mac | free beta, commercial OK, no redistribution | https://radiancefields.com/tracklab-beta-trains-gaussian-splats-inside-nuke |
+| PFTrack 26.11.27 splat nodes | train splats from a PFTrack solve; USD/Alembic cameras and EXR Z-depth out; 16GB Apple Silicon | mac | commercial | https://www.pftrack.com/release-notes |
+| ComfyUI-AppleSilicon-Optimized | Metal kernels, ~2× on LTX 2.5 (M5 Ultra figures; M5 Pro unbenchmarked); A/B against stock 0.47 | mac | GPL-3.0 (listing, unconfirmed) | https://github.com/luix93/ComfyUI-AppleSilicon-Optimized |
 
 ## Rent a GPU for
 
@@ -41,6 +44,7 @@ Columns:
 | LongCat-Video-Avatar 1.6 | MIT audio-driven talking heads for temp dialogue and previs; 13.6B | MIT | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar |
 | PixelMatte | trimap → alpha with a pixel-space DiT (7–8B); seed trimaps from SAM 3.1; stills only | Apache 2.0 | https://huggingface.co/WhiteYC/PixelMatte |
 | PERF-GS | fast splat trainer with no CUDA or PyTorch (Slang, Vulkan/D3D12); ~23 s Quality preset on a 4090; Windows-tested, Linux unverified | BSD-3 | https://github.com/electronicarts/perf-gs |
+| Paint a Plate 1.12 | open LTX 2.5 paint-out app on ComfyUI, up to UHD plates, SeedVR2 finish; 16GB min, 96GB card above 2K | open source (licence unnamed; gated models) | https://github.com/AInVFX/ainvfx-paintaplate |
 
 ## Weekend projects
 
@@ -75,10 +79,11 @@ Columns:
    - Drive displacement and parallax in TouchDesigner; look for seam and pole flicker.
 8. **Splat interchange test.** One VGGT-Ω/DA3 → gsplat-mlx splat as an OpenUSD 26.03 prim, opened in Houdini 22, Blender 5.3 and Nuke 17.1; record what survives (orientation, SH, scale, colour space).
 9. **Generative vs reconstructive reshoot.** ReCamMaster/Holo4D new camera path vs VGGT-Ω splat re-render of the same plate; compare parallax, stability and comp-fixability.
-10. **Nuke track → splat on the Mac.**
-    - Take a CameraTracker solve from a real shot and export cameras and points to COLMAP (the DBS_SplatTrain recipe, which is Windows-only for now).
-    - Train with Brush or gsplat-mlx on the Mac, and bring the `.ply` back aligned to the track camera.
-    - Compare with a VGGT-Ω solve of the same plate, and see whether Depth Pro 2 metric depth helps scale.
+10. **Track → splat shootout on the Mac** (updated 5 Dec: TrackLab and PFTrack now do this natively).
+    - Run one real plate through TrackLab's "Make splat" in Nuke 17 and through PFTrack 26.11.27's Hero Splat.
+    - As a baseline, take a CameraTracker or SynthEyes 2027 solve → COLMAP (the DBS_SplatTrain recipe) → Brush or gsplat-mlx.
+    - Bring each `.ply` back to the track camera in Nuke and Houdini (PFTrack's USD camera helps here); compare alignment, floaters and time.
+    - Add a VGGT-Ω or mlx3D DA3 solve of the same plate to see whether feed-forward is good enough.
     - Tests whether splats can come straight out of the matchmove you already have.
 11. **Phone video → dome splat show, Mac only.**
     - Shoot a walkaround and run `mlx3d-capture --poses auto` (DA3 Small/Base on MLX) to get poses and a splat with no COLMAP.
