@@ -25,6 +25,10 @@ Columns:
 | TAS Gaussian Splat 1.6 (Resolume) | live splat playback with dome/equirect/VR180 output; €19, demo mode; plugin's Mac support unconfirmed | mac (check) | commercial | https://www.tasvisuals.com/TASGaussianSplat/ |
 | TrackLab beta (Nuke 17) | CoTracker3 track → CameraSolve → "Make splat" (~1 min per HD plate) inside Nuke, Apple Silicon only | mac | free beta, commercial OK, no redistribution | https://radiancefields.com/tracklab-beta-trains-gaussian-splats-inside-nuke |
 | PFTrack 26.11.27 splat nodes | train splats from a PFTrack solve; USD/Alembic cameras and EXR Z-depth out; 16GB Apple Silicon | mac | commercial | https://www.pftrack.com/release-notes |
+| Postshot 1.1.1596 (macOS) | the standard desktop splat trainer, now on Apple Silicon (macOS 15+); `postshot-cli render` for headless turntables | mac | Free = NC + watermark; Indie/Studio commercial | https://www.jawset.com/builds/postshot/changelog.html |
+| SAM3 Splat Segmentation 0.6.0 | text/click → cut splats into objects in Blender 5.3 via ComfyUI SAM 3; PLY + OpenUSD export | mac (likely) | MIT (SAM gated) | https://github.com/chrisrogers3d/sam3_3d_blender53_splat |
+| Higx Optics 3D (Nuke) | real lens prescriptions on USD/deep/splats, for scene-true defocus | mac | commercial ($149 indie) | https://higx.net/optics/ |
+| UE 5.9 splats + Unreal MCP | experimental PLY/SPZ splats in levels; Unreal MCP starts with the editor, Assistant works with Claude Code; scratch project only | mac (check splats) | UE EULA | https://radiancefields.com/unreal-engine-5-9-ships-experimental-gaussian-splats |
 | ComfyUI-AppleSilicon-Optimized | Metal kernels, ~2× on LTX 2.5 (M5 Ultra figures; M5 Pro unbenchmarked); A/B against stock 0.47 | mac | GPL-3.0 (listing, unconfirmed) | https://github.com/luix93/ComfyUI-AppleSilicon-Optimized |
 
 ## Rent a GPU for
@@ -44,6 +48,7 @@ Columns:
 | LongCat-Video-Avatar 1.6 | MIT audio-driven talking heads for temp dialogue and previs; 13.6B | MIT | https://huggingface.co/meituan-longcat/LongCat-Video-Avatar |
 | PixelMatte | trimap → alpha with a pixel-space DiT (7–8B); seed trimaps from SAM 3.1; stills only | Apache 2.0 | https://huggingface.co/WhiteYC/PixelMatte |
 | PERF-GS | fast splat trainer with no CUDA or PyTorch (Slang, Vulkan/D3D12); ~23 s Quality preset on a 4090; Windows-tested, Linux unverified | BSD-3 | https://github.com/electronicarts/perf-gs |
+| Vidu S3 (Editing Mini first) | real-time 1080p video restyle/edit and stereo avatars; CLI needs 4× 32GB+ GPUs; an MLX port of Editing Mini exists (untested on 64GB) | **check: reported to exclude the US, UK terms unknown** | https://github.com/shengshu-ai/Vidu-S3 · https://github.com/vanch007/vidu-s3-mlx |
 | Paint a Plate 1.12 | open LTX 2.5 paint-out app on ComfyUI, up to UHD plates, SeedVR2 finish; 16GB min, 96GB card above 2K | open source (licence unnamed; gated models) | https://github.com/AInVFX/ainvfx-paintaplate |
 
 ## Weekend projects
@@ -79,8 +84,8 @@ Columns:
    - Drive displacement and parallax in TouchDesigner; look for seam and pole flicker.
 8. **Splat interchange test.** One VGGT-Ω/DA3 → gsplat-mlx splat as an OpenUSD 26.03 prim, opened in Houdini 22, Blender 5.3 and Nuke 17.1; record what survives (orientation, SH, scale, colour space).
 9. **Generative vs reconstructive reshoot.** ReCamMaster/Holo4D new camera path vs VGGT-Ω splat re-render of the same plate; compare parallax, stability and comp-fixability.
-10. **Track → splat shootout on the Mac** (updated 5 Dec: TrackLab and PFTrack now do this natively).
-    - Run one real plate through TrackLab's "Make splat" in Nuke 17 and through PFTrack 26.11.27's Hero Splat.
+10. **Track → splat shootout on the Mac** (updated 12 Dec: Postshot now runs on the Mac too).
+    - Run one real plate through TrackLab's "Make splat" in Nuke 17, PFTrack 26.11.27's Hero Splat and Postshot 1.1.1596.
     - As a baseline, take a CameraTracker or SynthEyes 2027 solve → COLMAP (the DBS_SplatTrain recipe) → Brush or gsplat-mlx.
     - Bring each `.ply` back to the track camera in Nuke and Houdini (PFTrack's USD camera helps here); compare alignment, floaters and time.
     - Add a VGGT-Ω or mlx3D DA3 solve of the same plate to see whether feed-forward is good enough.
@@ -90,3 +95,8 @@ Columns:
     - Load it in Resolume with TAS Gaussian Splat (demo mode first) and output Dome and Equirect; drive the camera with beat modifiers.
     - Compare it against the same splat in TouchDesigner via GSOPs-TD, for frame rate and sorting artefacts at dome resolution.
     - Tests whether a phone capture can become a projection-ready immersive piece in an afternoon.
+12. **Capture → isolated element → real-lens comp, Mac only.**
+    - Train a location splat in Postshot on the Mac, then cut a hero object out with SAM3 Splat Segmentation in Blender 5.3 and export it as OpenUSD.
+    - Load the USD in Nuke 17 and render it through Higx Optics 3D with the shoot's real lens (or a close prescription), then pull focus from the camera.
+    - Drop the same USD into UE 5.9 and have Claude lay it out via Unreal MCP (scratch project, Ask/Read access).
+    - Tests whether splat elements can get lens-true defocus and engine placement without a Z-depth comp.

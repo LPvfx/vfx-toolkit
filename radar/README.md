@@ -14,6 +14,7 @@ short summary as a Claude chat.
 
 ## Editions
 
+- [2026-12-12](2026-12-12.md): UE 5.9 ships with experimental splats and Unreal MCP. Postshot runs on Apple Silicon. Higx Optics 3D does real-lens DOF on splats in Nuke. SAM 3 cuts splats into objects in Blender (MIT). Vidu S3 open weights (real-time avatar and edit models; multi-GPU, licence unclear). ComfyUI 0.48
 - [2026-12-05](2026-12-05.md): trackers train splats. TrackLab beta (Nuke 17 on Apple Silicon) and PFTrack 26.11.27 go track → splat on the Mac, plus SynthEyes 2027 COLMAP export; Paint a Plate 1.12 (open LTX paint-out app); ComfyUI 0.47 MPS fixes and Metal kernels; mlx3D 0.4.0 tagged; SplatPort brings splat sequences to Blender
 - [2026-11-28](2026-11-28.md): quiet week. EA's PERF-GS (BSD-3 trainer with no CUDA), Depth Anything 3 on MLX in mlx3D capture, PixelMatte (Apache-2.0 diffusion matting), splats in Resolume with dome output, Octane 2027.1 faster splats on macOS
 - [2026-11-21](2026-11-21.md): Nuke track → splat node (DBS_SplatTrain), 3ds Max 2027.3 4DGS + MCP, PAN 2 and Video Deflicker native in ComfyUI 0.46, LongCat-Video-Avatar 1.6 (MIT); catch-up on Depth Pro 2 and Idol (image → splat, MLX)
