@@ -50,8 +50,8 @@ Columns:
 | PixelMatte | trimap → alpha with a pixel-space DiT (7–8B); seed trimaps from SAM 3.1; stills only | Apache 2.0 | https://huggingface.co/WhiteYC/PixelMatte |
 | PERF-GS | fast splat trainer with no CUDA or PyTorch (Slang, Vulkan/D3D12); ~23 s Quality preset on a 4090; Windows-tested, Linux unverified | BSD-3 | https://github.com/electronicarts/perf-gs |
 | Vidu S3 (Editing Mini first) | real-time 1080p video restyle/edit and stereo avatars; CLI needs 4× 32GB+ GPUs; an MLX port of Editing Mini exists (untested on 64GB) | **check: reported to exclude the US, UK terms unknown** | https://github.com/shengshu-ai/Vidu-S3 · https://github.com/vanch007/vidu-s3-mlx |
-| Comfy Tatami (Image-to-Material) | texture photo → basecolor/normal/height/roughness/AO; pair with 0.49 Seamless Tiling; test against Marigold V2. Skip Text-to-Material (needs MiniMax H3) | Apache 2.0 (Megascans in training data) | https://huggingface.co/Comfy-Org/Comfy-Tatami |
-| MoBack-Turbo | mask-free video background swap + subject relight in 4 steps; 24GB card in low-VRAM mode | **check (not stated)** | https://github.com/ShaoDingBao/ComfyUI-MoBack |
+| Comfy Tatami (Image-to-Material) | texture photo → basecolor/normal/height/roughness/AO; template has Seamless Tiling built in; outputs 8-bit PNG; test against Marigold V2. Skip Text-to-Material (needs MiniMax H3) | Apache 2.0 (Megascans in training data) | https://huggingface.co/Comfy-Org/Comfy-Tatami |
+| MoBack-Turbo | mask-free video background swap + subject relight in 4 steps; 24GB card in low-VRAM mode | Apache 2.0 | https://github.com/ShaoDingBao/ComfyUI-MoBack |
 | Paint a Plate 1.12 | open LTX 2.5 paint-out app on ComfyUI, up to UHD plates, SeedVR2 finish; 16GB min, 96GB card above 2K | open source (licence unnamed; gated models) | https://github.com/AInVFX/ainvfx-paintaplate |
 
 ## Weekend projects
@@ -104,6 +104,6 @@ Columns:
     - Drop the same USD into UE 5.9 and have Claude lay it out via Unreal MCP (scratch project, Ask/Read access).
     - Tests whether splat elements can get lens-true defocus and engine placement without a Z-depth comp.
 13. **Photo → tileable PBR → look-dev.**
-    - Shoot a few surface textures. On a rented card, run 0.49's Seamless Tiling, then Comfy Tatami Image-to-Material.
+    - Shoot a few surface textures. On a rented card, run the Comfy Tatami Image-to-Material template (Seamless Tiling is built in); re-save height/normal above 8-bit.
     - Compare normals and albedo against Marigold V2, then build a MaterialX in Houdini 22 and render with Karma (and RenderMan 28 RIS on the Mac).
     - Tests whether generated PBR sets hold up under grazing light and in close-ups next to scanned Megascans-style materials.
