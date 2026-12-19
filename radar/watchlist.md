@@ -29,6 +29,7 @@ Columns:
 | SAM3 Splat Segmentation 0.6.0 | text/click → cut splats into objects in Blender 5.3 via ComfyUI SAM 3; PLY + OpenUSD export | mac (likely) | MIT (SAM gated) | https://github.com/chrisrogers3d/sam3_3d_blender53_splat |
 | Higx Optics 3D (Nuke) | real lens prescriptions on USD/deep/splats, for scene-true defocus | mac | commercial ($149 indie) | https://higx.net/optics/ |
 | UE 5.9 splats + Unreal MCP | experimental PLY/SPZ splats in levels; Unreal MCP starts with the editor, Assistant works with Claude Code; scratch project only | mac (check splats) | UE EULA | https://radiancefields.com/unreal-engine-5-9-ships-experimental-gaussian-splats |
+| RenderMan 28 (Solaris) | native Apple Silicon RIS + GPU interactive denoiser in H22 Solaris; native USD splats need XPU (Win/Linux NVIDIA only) | mac (splats: no) | commercial; free NC edition | https://www.cgchannel.com/2026/12/pixar-releases-renderman-28/ |
 | ComfyUI-AppleSilicon-Optimized | Metal kernels, ~2× on LTX 2.5 (M5 Ultra figures; M5 Pro unbenchmarked); A/B against stock 0.47 | mac | GPL-3.0 (listing, unconfirmed) | https://github.com/luix93/ComfyUI-AppleSilicon-Optimized |
 
 ## Rent a GPU for
@@ -49,6 +50,8 @@ Columns:
 | PixelMatte | trimap → alpha with a pixel-space DiT (7–8B); seed trimaps from SAM 3.1; stills only | Apache 2.0 | https://huggingface.co/WhiteYC/PixelMatte |
 | PERF-GS | fast splat trainer with no CUDA or PyTorch (Slang, Vulkan/D3D12); ~23 s Quality preset on a 4090; Windows-tested, Linux unverified | BSD-3 | https://github.com/electronicarts/perf-gs |
 | Vidu S3 (Editing Mini first) | real-time 1080p video restyle/edit and stereo avatars; CLI needs 4× 32GB+ GPUs; an MLX port of Editing Mini exists (untested on 64GB) | **check: reported to exclude the US, UK terms unknown** | https://github.com/shengshu-ai/Vidu-S3 · https://github.com/vanch007/vidu-s3-mlx |
+| Comfy Tatami (Image-to-Material) | texture photo → basecolor/normal/height/roughness/AO; pair with 0.49 Seamless Tiling; test against Marigold V2. Skip Text-to-Material (needs MiniMax H3) | Apache 2.0 (Megascans in training data) | https://huggingface.co/Comfy-Org/Comfy-Tatami |
+| MoBack-Turbo | mask-free video background swap + subject relight in 4 steps; 24GB card in low-VRAM mode | **check (not stated)** | https://github.com/ShaoDingBao/ComfyUI-MoBack |
 | Paint a Plate 1.12 | open LTX 2.5 paint-out app on ComfyUI, up to UHD plates, SeedVR2 finish; 16GB min, 96GB card above 2K | open source (licence unnamed; gated models) | https://github.com/AInVFX/ainvfx-paintaplate |
 
 ## Weekend projects
@@ -100,3 +103,7 @@ Columns:
     - Load the USD in Nuke 17 and render it through Higx Optics 3D with the shoot's real lens (or a close prescription), then pull focus from the camera.
     - Drop the same USD into UE 5.9 and have Claude lay it out via Unreal MCP (scratch project, Ask/Read access).
     - Tests whether splat elements can get lens-true defocus and engine placement without a Z-depth comp.
+13. **Photo → tileable PBR → look-dev.**
+    - Shoot a few surface textures. On a rented card, run 0.49's Seamless Tiling, then Comfy Tatami Image-to-Material.
+    - Compare normals and albedo against Marigold V2, then build a MaterialX in Houdini 22 and render with Karma (and RenderMan 28 RIS on the Mac).
+    - Tests whether generated PBR sets hold up under grazing light and in close-ups next to scanned Megascans-style materials.
