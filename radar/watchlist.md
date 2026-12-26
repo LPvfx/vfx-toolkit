@@ -31,6 +31,9 @@ Columns:
 | UE 5.9 splats + Unreal MCP | experimental PLY/SPZ splats in levels; Unreal MCP starts with the editor, Assistant works with Claude Code; scratch project only | mac (check splats) | UE EULA | https://radiancefields.com/unreal-engine-5-9-ships-experimental-gaussian-splats |
 | RenderMan 28 (Solaris) | native Apple Silicon RIS + GPU interactive denoiser in H22 Solaris; native USD splats need XPU (Win/Linux NVIDIA only) | mac (splats: no) | commercial; free NC edition | https://www.cgchannel.com/2026/12/pixar-releases-renderman-28/ |
 | ComfyUI-AppleSilicon-Optimized | Metal kernels, ~2× on LTX 2.5 (M5 Ultra figures; M5 Pro unbenchmarked); A/B against stock 0.47 | mac | GPL-3.0 (listing, unconfirmed) | https://github.com/luix93/ComfyUI-AppleSilicon-Optimized |
+| Apple FLiTo | one photo → splat (`.spz`/`.ply`) or GLB mesh in one step, ~3 s on M5 Max; objects, not people; test against Idol and SHARP | mac | **NC** (Apple research) | https://huggingface.co/apple/FLiTo |
+| metal-gauss 0.3.0 / metalsplat 0.4.0 | MPS splat trainers, much faster this week; metalsplat adds MCMC and FastGS densification and 2DGS; A/B against gsplat-mlx | mac | MIT | https://github.com/nandometzger/metal-gauss · https://github.com/tchauffi/metalsplat |
+| Angelo 3.3 (Blender 5.3.1 fork) | splat crop, floater prune, relight, mesh ↔ 3DGS, SPZ v2; use as a clean-up pass, not for production scenes | mac | open source (GPL per coverage) | https://angelo.studio/whats-new |
 
 ## Rent a GPU for
 
@@ -53,6 +56,8 @@ Columns:
 | Comfy Tatami (Image-to-Material) | texture photo → basecolor/normal/height/roughness/AO; template has Seamless Tiling built in; outputs 8-bit PNG; test against Marigold V2. Skip Text-to-Material (needs MiniMax H3) | Apache 2.0 (Megascans in training data) | https://huggingface.co/Comfy-Org/Comfy-Tatami |
 | MoBack-Turbo | mask-free video background swap + subject relight in 4 steps; 24GB card in low-VRAM mode | Apache 2.0 | https://github.com/ShaoDingBao/ComfyUI-MoBack |
 | Paint a Plate 1.12 | open LTX 2.5 paint-out app on ComfyUI, up to UHD plates, SeedVR2 finish; 16GB min, 96GB card above 2K | open source (licence unnamed; gated models) | https://github.com/AInVFX/ainvfx-paintaplate |
+| TRELLIS.2-Turbo | TRELLIS.2 image → textured GLB ~4× faster in ComfyUI (Voyager nodes); ~18GB | MIT (+ DINOv3 gated) | https://huggingface.co/voyager-so/TRELLIS.2-Turbo |
+| LichtFeld Studio 0.5.5 | raw video → splat with built-in SLAM (no COLMAP), 4DGS, fisheye; Metal backend promised | GPL-3.0 | https://github.com/MrNeRF/LichtFeld-Studio/releases/tag/v0.5.5 |
 
 ## Weekend projects
 
@@ -107,3 +112,8 @@ Columns:
     - Shoot a few surface textures. On a rented card, run the Comfy Tatami Image-to-Material template (Seamless Tiling is built in); re-save height/normal above 8-bit.
     - Compare normals and albedo against Marigold V2, then build a MaterialX in Houdini 22 and render with Karma (and RenderMan 28 RIS on the Mac).
     - Tests whether generated PBR sets hold up under grazing light and in close-ups next to scanned Megascans-style materials.
+14. **Single-photo → splat shootout on the Mac.**
+    - Run the same object and set-dressing photos through FLiTo (one step), Idol (idol-sdk-mlx) and SHARP.
+    - Load the splats in TouchDesigner (GSOPs-TD) and Houdini 22; judge back sides, scale and floaters.
+    - Clean the best one in Angelo (crop, prune, relight) and export SPZ.
+    - Tests which local model is fit for quick projection props and previs elements. FLiTo is research-only, so this is an evaluation, not a delivery route.

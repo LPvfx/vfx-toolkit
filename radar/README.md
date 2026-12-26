@@ -14,6 +14,7 @@ short summary as a Claude chat.
 
 ## Editions
 
+- [2026-12-26](2026-12-26.md): splats on the Mac. Apple FLiTo turns a photo into a splat in ~3 s on Apple Silicon (research licence). metal-gauss 0.3.0 and metalsplat 0.4.0 make Metal splat training much faster (MIT). LichtFeld 0.5.5 goes raw video → splat with SLAM and trains 4D (NVIDIA). TRELLIS.2-Turbo is ~4× faster (MIT). Angelo, a Blender fork with splat tools. ComfyUI 0.50
 - [2026-12-19](2026-12-19.md): quiet pre-Christmas week. RenderMan 28 renders USD splats natively (XPU only, so not on the Mac). Comfy Tatami turns a photo into PBR maps (Apache-2.0). GaussFX relights splats in UE Lumen (MIT). MoBack-Turbo does mask-free background swap and relight (Apache-2.0). Spirula SLAM for 360. ComfyUI 0.49 adds seamless tiling
 - [2026-12-12](2026-12-12.md): UE 5.9 ships with experimental splats and Unreal MCP. Postshot runs on Apple Silicon. Higx Optics 3D does real-lens DOF on splats in Nuke. SAM 3 cuts splats into objects in Blender (MIT). Vidu S3 open weights (real-time avatar and edit models; multi-GPU, licence unclear). ComfyUI 0.48
 - [2026-12-05](2026-12-05.md): trackers train splats. TrackLab beta (Nuke 17 on Apple Silicon) and PFTrack 26.11.27 go track → splat on the Mac, plus SynthEyes 2027 COLMAP export; Paint a Plate 1.12 (open LTX paint-out app); ComfyUI 0.47 MPS fixes and Metal kernels; mlx3D 0.4.0 tagged; SplatPort brings splat sequences to Blender
